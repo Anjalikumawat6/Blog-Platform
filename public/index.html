@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>BlogSphere - Blog Platform</title>
+
+  <link
+    rel="stylesheet"
+    href="style.css"
+  >
+
+</head>
+
+<body>
+
+  <!-- =========================
+       NAVBAR
+  ========================== -->
+
+  <header class="navbar">
+
+    <div class="logo">
+      ✍️ BlogSphere
+    </div>
+
+    <nav>
+
+      <a href="#home">
+        Home
+      </a>
+
+      <a href="#posts">
+        Blogs
+      </a>
+
+      <a href="#create">
+        Create Post
+      </a>
+
+    </nav>
+
+    <div class="nav-actions">
+
+      <span
+        id="welcomeUser"
+        class="welcome-user"
+      ></span>
+
+      <button
+        id="loginBtn"
+        class="nav-btn"
+      >
+        Login
+      </button>
+
+      <button
+        id="registerBtn"
+        class="nav-btn register-btn"
+      >
+        Register
+      </button>
+
+      <button
+        id="logoutBtn"
+        class="nav-btn logout-btn hidden"
+      >
+        Logout
+      </button>
+
+    </div>
+
+  </header>
+
+
+  <!-- =========================
+       HERO
+  ========================== -->
+
+  <section
+    id="home"
+    class="hero"
+  >
+
+    <div class="hero-content">
+
+      <p class="hero-small">
+        WELCOME TO BLOGSPHERE
+      </p>
+
+      <h1>
+        Share Your Ideas.
+        <span>Inspire Others.</span>
+      </h1>
+
+      <p>
+        Create meaningful posts, share your thoughts,
+        and connect with readers through comments.
+      </p>
+
+      <a
+        href="#posts"
+        class="hero-btn"
+      >
+        Explore Blogs
+      </a>
+
+    </div>
+
+  </section>
+
+
+  <!-- =========================
+       BLOG POSTS
+  ========================== -->
+
+  <section
+    id="posts"
+    class="section"
+  >
+
+    <div class="section-heading">
+
+      <p>
+        LATEST ARTICLES
+      </p>
+
+      <h2>
+        Discover Our Blogs
+      </h2>
+
+    </div>
+
+    <div
+      id="postsGrid"
+      class="posts-grid"
+    >
+
+      <p class="loading">
+        Loading posts...
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <!-- =========================
+       CREATE / EDIT POST
+  ========================== -->
+
+  <section
+    id="create"
+    class="section create-section"
+  >
+
+    <div class="section-heading">
+
+      <p>
+        WRITE SOMETHING
+      </p>
+
+      <h2 id="formTitle">
+        Create New Post
+      </h2>
+
+    </div>
+
+    <div class="form-card">
+
+      <form id="postForm">
+
+        <input
+          type="hidden"
+          id="editPostId"
+        >
+
+        <label>
+          Post Title
+        </label>
+
+        <input
+          type="text"
+          id="postTitle"
+          placeholder="Enter your blog title"
+          required
+        >
+
+        <label>
+          Image URL
+        </label>
+
+        <input
+          type="url"
+          id="postImage"
+          placeholder="https://example.com/image.jpg"
+        >
+
+        <label>
+          Content
+        </label>
+
+        <textarea
+          id="postContent"
+          placeholder="Write your blog content..."
+          rows="10"
+          required
+        ></textarea>
+
+        <div class="form-actions">
+
+          <button
+            type="submit"
+            class="primary-btn"
+            id="postSubmitBtn"
+          >
+            Publish Post
+          </button>
+
+          <button
+            type="button"
+            class="secondary-btn hidden"
+            id="cancelEditBtn"
+          >
+            Cancel Edit
+          </button>
+
+        </div>
+
+      </form>
+
+      <p
+        id="postMessage"
+        class="message"
+      ></p>
+
+    </div>
+
+  </section>
+
+
+  <!-- =========================
+       LOGIN MODAL
+  ========================== -->
+
+  <div
+    id="loginModal"
+    class="modal"
+  >
+
+    <div class="modal-card">
+
+      <button
+        class="close-btn"
+        id="closeLogin"
+      >
+        ×
+      </button>
+
+      <h2>
+        Welcome Back
+      </h2>
+
+      <p>
+        Login to continue.
+      </p>
+
+      <form id="loginForm">
+
+        <input
+          type="email"
+          id="loginEmail"
+          placeholder="Email address"
+          required
+        >
+
+        <input
+          type="password"
+          id="loginPassword"
+          placeholder="Password"
+          required
+        >
+
+        <button
+          type="submit"
+          class="primary-btn"
+        >
+          Login
+        </button>
+
+      </form>
+
+      <p
+        id="loginMessage"
+        class="message"
+      ></p>
+
+      <p class="switch-text">
+
+        Don't have an account?
+
+        <button id="switchToRegister">
+          Register
+        </button>
+
+      </p>
+
+    </div>
+
+  </div>
+
+
+  <!-- =========================
+       REGISTER MODAL
+  ========================== -->
+
+  <div
+    id="registerModal"
+    class="modal"
+  >
+
+    <div class="modal-card">
+
+      <button
+        class="close-btn"
+        id="closeRegister"
+      >
+        ×
+      </button>
+
+      <h2>
+        Create Account
+      </h2>
+
+      <p>
+        Join BlogSphere today.
+      </p>
+
+      <form id="registerForm">
+
+        <input
+          type="text"
+          id="registerName"
+          placeholder="Full name"
+          required
+        >
+
+        <input
+          type="email"
+          id="registerEmail"
+          placeholder="Email address"
+          required
+        >
+
+        <input
+          type="password"
+          id="registerPassword"
+          placeholder="Password (minimum 6 characters)"
+          minlength="6"
+          required
+        >
+
+        <button
+          type="submit"
+          class="primary-btn"
+        >
+          Create Account
+        </button>
+
+      </form>
+
+      <p
+        id="registerMessage"
+        class="message"
+      ></p>
+
+    </div>
+
+  </div>
+
+
+  <!-- =========================
+       POST VIEW MODAL
+  ========================== -->
+
+  <div
+    id="postModal"
+    class="modal"
+  >
+
+    <div class="modal-card post-view-card">
+
+      <button
+        class="close-btn"
+        id="closePost"
+      >
+        ×
+      </button>
+
+      <div id="postDetails">
+      </div>
+
+      <div class="comments-section">
+
+        <h3>
+          💬 Comments
+        </h3>
+
+        <div
+          id="commentsList"
+          class="comments-list"
+        >
+        </div>
+
+        <form id="commentForm">
+
+          <textarea
+            id="commentText"
+            placeholder="Write a comment..."
+            rows="3"
+            required
+          ></textarea>
+
+          <button
+            type="submit"
+            class="primary-btn"
+          >
+            Add Comment
+          </button>
+
+        </form>
+
+        <p
+          id="commentMessage"
+          class="message"
+        ></p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- =========================
+       FOOTER
+  ========================== -->
+
+  <footer>
+
+    <div class="footer-content">
+
+      <div>
+
+        <h2>
+          ✍️ BlogSphere
+        </h2>
+
+        <p>
+          Share ideas. Inspire people.
+          Build meaningful conversations.
+        </p>
+
+      </div>
+
+      <div>
+
+        <h3>
+          Quick Links
+        </h3>
+
+        <a href="#home">
+          Home
+        </a>
+
+        <a href="#posts">
+          Blogs
+        </a>
+
+        <a href="#create">
+          Create Post
+        </a>
+
+      </div>
+
+      <div>
+
+        <h3>
+          Platform
+        </h3>
+
+        <p>
+          User Authentication
+        </p>
+
+        <p>
+          Blog Management
+        </p>
+
+        <p>
+          Comments
+        </p>
+
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+
+      © 2026 BlogSphere.
+      All rights reserved.
+
+    </div>
+
+  </footer>
+
+
+  <script src="script.js"></script>
+
+</body>
+
+</html>
